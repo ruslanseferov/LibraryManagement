@@ -1,0 +1,32 @@
+﻿@model LibraryManagement.Models.BookCategory
+@{
+    ViewData["Title"] = "Kateqoriya Detalları";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kateqoriya Detalları</h1>
+    <div>
+        <a href="/BookCategories/Edit/@Model.Id" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit mr-1"></i> Redaktə
+        </a>
+        <a href="/BookCategories" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left mr-1"></i> Geri
+        </a>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Kateqoriya Məlumatları</h6>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Ad</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Açıqlama</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+            <dt class="col-sm-3">Kitab sayı</dt>
+            <dd class="col-sm-9">@(Model.Books?.Count ?? 0)</dd>
+        </dl>
+    </div>
+</div>

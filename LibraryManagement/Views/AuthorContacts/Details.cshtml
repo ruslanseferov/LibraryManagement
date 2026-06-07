@@ -1,0 +1,54 @@
+﻿@model LibraryManagement.Models.AuthorContact
+@{
+    ViewData["Title"] = "Əlaqə Detalları";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Əlaqə Detalları</h1>
+    <div>
+        <a href="/AuthorContacts/Edit/@Model.Id" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit mr-1"></i> Redaktə
+        </a>
+        <a href="/Authors/Details/@Model.AuthorId" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left mr-1"></i> Müəllifə qayıt
+        </a>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Əlaqə Məlumatları</h6>
+    </div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Müəllif</dt>
+            <dd class="col-sm-9">
+                <a href="/Authors/Details/@Model.AuthorId">
+                    @Model.Author?.FirstName @Model.Author?.LastName
+                </a>
+            </dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">
+                <a href="mailto:@Model.Email">@Model.Email</a>
+            </dd>
+
+            <dt class="col-sm-3">Telefon</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+
+            <dt class="col-sm-3">Website</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.Website))
+                {
+                    <a href="@Model.Website" target="_blank">
+                        <i class="fas fa-external-link-alt mr-1"></i>@Model.Website
+                    </a>
+                }
+                else
+                {
+                    <span class="text-muted">—</span>
+                }
+            </dd>
+        </dl>
+    </div>
+</div>

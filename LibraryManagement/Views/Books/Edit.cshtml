@@ -1,0 +1,72 @@
+﻿@model LibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Kitab Redaktə";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kitab Redaktə</h1>
+    <a href="/Books" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left mr-1"></i> Geri</a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+            <div class="form-row">
+                <div class="form-group col-md-8">
+                    <label asp-for="Title" class="font-weight-bold">Başlıq</label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="ISBN" class="font-weight-bold">ISBN</label>
+                    <input asp-for="ISBN" class="form-control" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label asp-for="Price" class="font-weight-bold">Qiymət</label>
+                    <input asp-for="Price" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="PublishedYear" class="font-weight-bold">Nəşr ili</label>
+                    <input asp-for="PublishedYear" class="form-control" />
+                </div>
+                <div class="form-group col-md-4">
+                    <label asp-for="BookCategoryId" class="font-weight-bold">Kateqoriya</label>
+                    <select asp-for="BookCategoryId" asp-items="ViewBag.BookCategoryId" class="form-control">
+                        <option value="">-- Seçin --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label asp-for="PublisherId" class="font-weight-bold">Naşir</label>
+                    <select asp-for="PublisherId" asp-items="ViewBag.PublisherId" class="form-control">
+                        <option value="">-- Seçin --</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-6">
+                    <label class="font-weight-bold">Müəlliflər</label>
+                    <div class="border rounded p-2" style="max-height:150px; overflow-y:auto;">
+                        @foreach (var author in ViewBag.Authors)
+                        {
+                            var isChecked = ((List<int>)ViewBag.SelectedAuthors).Contains((int)author.Id);
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox"
+                                       name="selectedAuthors" value="@author.Id"
+                                       id="author_@author.Id"
+                                       @(isChecked ? "checked" : "") />
+                                <label class="form-check-label" for="author_@author.Id">@author.FullName</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-warning">
+                <i class="fas fa-save mr-1"></i> Yenilə
+            </button>
+        </form>
+    </div>
+</div>

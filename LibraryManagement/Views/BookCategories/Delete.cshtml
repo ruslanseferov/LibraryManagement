@@ -1,0 +1,26 @@
+﻿@model LibraryManagement.Models.BookCategory
+@{
+    ViewData["Title"] = "Sil";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kateqoriyanı Sil</h1>
+</div>
+
+<div class="card shadow mb-4 border-left-danger">
+    <div class="card-body">
+        <p class="text-danger font-weight-bold">Bu kateqoriyanı silmək istədiyinizə əminsiniz?</p>
+        <dl class="row">
+            <dt class="col-sm-3">Ad</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Açıqlama</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <a href="/BookCategories" class="btn btn-secondary">Ləğv et</a>
+            <button type="submit" class="btn btn-danger"><i class="fas fa-trash mr-1"></i> Sil</button>
+        </form>
+    </div>
+</div>

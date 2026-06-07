@@ -1,0 +1,127 @@
+﻿@model LibraryManagement.Models.Author
+@{
+    ViewData["Title"] = "Müəllif Detalları";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Müəllif Detalları</h1>
+    <div>
+        <a href="/Authors/Edit/@Model.Id" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit mr-1"></i> Redaktə
+        </a>
+        <a href="/Authors" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left mr-1"></i> Geri
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Şəxsi Məlumatlar</h6>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Ad</dt>
+                    <dd class="col-sm-8">@Model.FirstName</dd>
+
+                    <dt class="col-sm-4">Soyad</dt>
+                    <dd class="col-sm-8">@Model.LastName</dd>
+
+                    <dt class="col-sm-4">Bioqrafiya</dt>
+                    <dd class="col-sm-8">@Model.Bio</dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (Model.AuthorContact != null)
+        {
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-success">Əlaqə Məlumatları</h6>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">
+                            <a href="mailto:@Model.AuthorContact.Email">@Model.AuthorContact.Email</a>
+                        </dd>
+
+                        <dt class="col-sm-4">Telefon</dt>
+                        <dd class="col-sm-8">@Model.AuthorContact.Phone</dd>
+
+                        <dt class="col-sm-4">Website</dt>
+                        <dd class="col-sm-8">
+                            @if (!string.IsNullOrEmpty(Model.AuthorContact.Website))
+                            {
+                                <a href="@Model.AuthorContact.Website" target="_blank">@Model.AuthorContact.Website</a>
+                            }
+                        </dd>
+                    </dl>
+                    <a href="/AuthorContacts/Edit/@Model.AuthorContact.Id" class="btn btn-sm btn-outline-warning">
+                        <i class="fas fa-edit mr-1"></i> Əlaqəni Redaktə Et
+                    </a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card shadow mb-4 border-left-warning">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Bu müəllif üçün əlaqə məlumatı yoxdur.</p>
+                    <a href="/AuthorContacts/Create?authorId=@Model.Id" class="btn btn-sm btn-success">
+                        <i class="fas fa-plus mr-1"></i> Əlaqə Əlavə Et
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    Kitablar
+                    <span class="badge badge-primary ml-2">@(Model.BookAuthors?.Count ?? 0)</span>
+                </h6>
+            </div>
+            <div class="card-body">
+                @if (Model.BookAuthors != null && Model.BookAuthors.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>Başlıq</th>
+                                    <th>Kateqoriya</th>
+                                    <th>Nəşr ili</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ba in Model.BookAuthors)
+                                {
+                                    <tr>
+                                        <td>@ba.Book.Title</td>
+                                        <td>@ba.Book.BookCategory?.Name</td>
+                                        <td>@ba.Book.PublishedYear</td>
+                                        <td>
+                                            <a href="/Books/Details/@ba.Book.Id" class="btn btn-info btn-sm">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">Bu müəllifin kitabı yoxdur.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

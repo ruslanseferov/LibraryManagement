@@ -1,0 +1,60 @@
+﻿@model IEnumerable<LibraryManagement.Models.AuthorContact>
+@{ ViewData["Title"] = "Əlaqə Məlumatları"; }
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Müəllif Əlaqələri</h1>
+    <a href="/AuthorContacts/Create" class="btn btn-primary btn-sm shadow-sm">
+        <i class="fas fa-plus fa-sm mr-1"></i> Yeni Əlaqə
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Müəllif</th>
+                        <th>Email</th>
+                        <th>Telefon</th>
+                        <th>Website</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int sira = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@sira</td>
+                            <td>@item.Author?.FirstName @item.Author?.LastName</td>
+                            <td>@item.Email</td>
+                            <td>@item.Phone</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.Website))
+                                {
+                                    <a href="@item.Website" target="_blank">@item.Website</a>
+                                }
+                            </td>
+                            <td>
+                                <a href="/AuthorContacts/Details/@item.Id" class="btn btn-info btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="/AuthorContacts/Edit/@item.Id" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/AuthorContacts/Delete/@item.Id" class="btn btn-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        sira++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

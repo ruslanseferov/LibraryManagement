@@ -1,0 +1,41 @@
+﻿@model LibraryManagement.Models.AuthorContact
+@{
+    ViewData["Title"] = "Yeni Əlaqə";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Yeni Əlaqə Məlumatı</h1>
+    <a href="/Authors" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left mr-1"></i> Müəlliflərə qayıt
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label asp-for="AuthorId" class="font-weight-bold">Müəllif</label>
+                <select asp-for="AuthorId" asp-items="ViewBag.AuthorId" class="form-control">
+                    <option value="">-- Müəllif seçin --</option>
+                </select>
+                <span asp-validation-for="AuthorId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="font-weight-bold">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="example@email.com" type="email" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Phone" class="font-weight-bold">Telefon</label>
+                <input asp-for="Phone" class="form-control" placeholder="+994 XX XXX XX XX" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Website" class="font-weight-bold">Website</label>
+                <input asp-for="Website" class="form-control" placeholder="https://..." />
+            </div>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save mr-1"></i> Saxla
+            </button>
+        </form>
+    </div>
+</div>

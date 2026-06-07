@@ -1,0 +1,39 @@
+﻿@model LibraryManagement.Models.Author
+@{
+    ViewData["Title"] = "Müəllif Redaktə";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Müəllif Redaktə</h1>
+    <a href="/Authors" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left mr-1"></i> Geri
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input asp-for="Id" type="hidden" />
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label asp-for="FirstName" class="font-weight-bold">Ad</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="LastName" class="font-weight-bold">Soyad</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Bio" class="font-weight-bold">Bioqrafiya</label>
+                <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-warning">
+                <i class="fas fa-save mr-1"></i> Yenilə
+            </button>
+        </form>
+    </div>
+</div>

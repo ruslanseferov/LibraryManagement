@@ -1,0 +1,79 @@
+﻿@model LibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Kitab Detalları";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kitab Detalları</h1>
+    <div>
+        <a href="/Books/Edit/@Model.Id" class="btn btn-warning btn-sm">
+            <i class="fas fa-edit mr-1"></i> Redaktə
+        </a>
+        <a href="/Books" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left mr-1"></i> Geri
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Kitab Məlumatları</h6>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Başlıq</dt>
+                    <dd class="col-sm-8">@Model.Title</dd>
+
+                    <dt class="col-sm-4">ISBN</dt>
+                    <dd class="col-sm-8">@Model.ISBN</dd>
+
+                    <dt class="col-sm-4">Qiymət</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge badge-success">@Model.Price.ToString("C")</span>
+                    </dd>
+
+                    <dt class="col-sm-4">Nəşr ili</dt>
+                    <dd class="col-sm-8">@Model.PublishedYear</dd>
+
+                    <dt class="col-sm-4">Kateqoriya</dt>
+                    <dd class="col-sm-8">
+                        <span class="badge badge-info">@Model.BookCategory?.Name</span>
+                    </dd>
+
+                    <dt class="col-sm-4">Naşir</dt>
+                    <dd class="col-sm-8">@Model.Publisher?.Name</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Müəlliflər</h6>
+            </div>
+            <div class="card-body">
+                @if (Model.BookAuthors != null && Model.BookAuthors.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var ba in Model.BookAuthors)
+                        {
+                            <li class="list-group-item d-flex align-items-center">
+                                <i class="fas fa-user-edit text-primary mr-2"></i>
+                                <a href="/Authors/Details/@ba.Author.Id">
+                                    @ba.Author.FirstName @ba.Author.LastName
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted">Müəllif tapılmadı.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

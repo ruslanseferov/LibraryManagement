@@ -1,0 +1,27 @@
+﻿@model LibraryManagement.Models.BookCategory
+@{
+    ViewData["Title"] = "Yeni Kateqoriya";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Yeni Kateqoriya</h1>
+    <a href="/BookCategories" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left mr-1"></i> Geri</a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label asp-for="Name" class="font-weight-bold">Ad</label>
+                <input asp-for="Name" class="form-control" placeholder="Kateqoriya adı" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description" class="font-weight-bold">Açıqlama</label>
+                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Açıqlama..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Saxla</button>
+        </form>
+    </div>
+</div>

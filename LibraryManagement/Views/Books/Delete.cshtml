@@ -1,0 +1,47 @@
+﻿@model LibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Kitabı Sil";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kitabı Sil</h1>
+    <a href="/Books" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left mr-1"></i> Geri</a>
+</div>
+
+<div class="card shadow mb-4 border-left-danger">
+    <div class="card-body">
+        <p class="text-danger font-weight-bold">
+            <i class="fas fa-exclamation-triangle mr-1"></i>
+            Bu kitabı silmək istədiyinizə əminsiniz?
+        </p>
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Başlıq</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@Model.ISBN</dd>
+
+            <dt class="col-sm-3">Kateqoriya</dt>
+            <dd class="col-sm-9">@Model.BookCategory?.Name</dd>
+
+            <dt class="col-sm-3">Naşir</dt>
+            <dd class="col-sm-9">@Model.Publisher?.Name</dd>
+
+            <dt class="col-sm-3">Qiymət</dt>
+            <dd class="col-sm-9">@Model.Price.ToString("C")</dd>
+
+            <dt class="col-sm-3">Nəşr ili</dt>
+            <dd class="col-sm-9">@Model.PublishedYear</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <a href="/Books" class="btn btn-secondary">
+                <i class="fas fa-times mr-1"></i> Ləğv et
+            </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash mr-1"></i> Sil
+            </button>
+        </form>
+    </div>
+</div>

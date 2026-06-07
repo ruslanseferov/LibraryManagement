@@ -1,0 +1,43 @@
+﻿@model LibraryManagement.Models.AuthorContact
+@{
+    ViewData["Title"] = "Əlaqəni Sil";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Əlaqə Məlumatını Sil</h1>
+    <a href="/Authors/Details/@Model.AuthorId" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left mr-1"></i> Geri
+    </a>
+</div>
+
+<div class="card shadow mb-4 border-left-danger">
+    <div class="card-body">
+        <p class="text-danger font-weight-bold">
+            <i class="fas fa-exclamation-triangle mr-1"></i>
+            Bu əlaqə məlumatını silmək istədiyinizə əminsiniz?
+        </p>
+        <dl class="row mt-3">
+            <dt class="col-sm-3">Müəllif</dt>
+            <dd class="col-sm-9">@Model.Author?.FirstName @Model.Author?.LastName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Telefon</dt>
+            <dd class="col-sm-9">@Model.Phone</dd>
+
+            <dt class="col-sm-3">Website</dt>
+            <dd class="col-sm-9">@Model.Website</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <a href="/Authors/Details/@Model.AuthorId" class="btn btn-secondary">
+                <i class="fas fa-times mr-1"></i> Ləğv et
+            </a>
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash mr-1"></i> Sil
+            </button>
+        </form>
+    </div>
+</div>

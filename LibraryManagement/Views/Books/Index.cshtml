@@ -1,0 +1,55 @@
+﻿@model IEnumerable<LibraryManagement.Models.Book>
+@{
+    ViewData["Title"] = "Kitablar";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Kitablar</h1>
+    <a href="/Books/Create" class="btn btn-primary btn-sm shadow-sm">
+        <i class="fas fa-plus fa-sm mr-1"></i> Yeni Kitab
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Başlıq</th>
+                        <th>Kateqoriya</th>
+                        <th>Naşir</th>
+                        <th>Qiymət</th>
+                        <th>Müəlliflər</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int sira = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@sira</td>
+                            <td>@item.Title</td>
+                            <td>@item.BookCategory?.Name</td>
+                            <td>@item.Publisher?.Name</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>
+                                @string.Join(", ", item.BookAuthors?.Select(ba => ba.Author.FirstName + " " + ba.Author.LastName) ?? Enumerable.Empty<string>())
+                            </td>
+                            <td>
+                                <a href="/Books/Details/@item.Id" class="btn btn-info btn-sm"><i class="fas fa-eye"></i></a>
+                                <a href="/Books/Edit/@item.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                                <a href="/Books/Delete/@item.Id" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                        sira++;
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
